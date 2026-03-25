@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <meta name="description" content="Video anda memiliki bobot memori yang besar? tool kami akan membantu Anda untuk mengkompresi video Anda.">
+  <title>CompressVideo — Kompres Video Tanpa Upload | Hemat Storage</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="icon" href="assets/pressvid.jpeg" type="image/x-icon" sizes="16x16">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://unpkg.com/@ffmpeg/ffmpeg@0.11.6/dist/ffmpeg.min.js"></script>
+</head>
+<body>
+  <header>
+    <div class="logo">
+      <i class="fas fa-compress-alt"></i>
+      VidPress
+    </div>
+    <span class="header-badge"><i class="fas fa-check"></i> Gratis</span>
+  </header>
+
+  <main>
+    <div class="hero-text">
+      <h1>Kompres Video | <strong>MB</strong> menjadi mb</h1>
+      <p>Video Anda terlalu lama dan memakan waktu untuk dikirim ke teman Anda? Jangan khawatir! tool kami menyediakan kompresi dengan presisi tinggi dan mempertahankan kualitas video agar tetap jernih walau dalam pilihan tingkat kompresi yang tinggi.</p>
+      <br><p><strong>Safe</strong> | <strong>Fast</strong> | <strong>High Precision</strong> |<strong>Work 100%</strong></p>
+    </div>
+
+    <div class="upload-card" id="uploadArea">
+      <div class="upload-row">
+        <i class="fas fa-video upload-icon"></i>
+        <div class="upload-text">
+          <span id="uploadText">Pilih video</span> [ Pilih 1 file video ]
+        </div>
+        <button class="btn-upload" id="uploadBtn">
+          <i class="fas fa-folder-open"></i>
+          <span>Browse</span>
+        </button>
+      </div>
+      <input type="file" id="fileInput" accept="video/mp4,video/mov,video/avi,video/mkv" style="display: none;">
+    </div>
+
+    <div class="quality-section">
+      <div class="quality-label">
+        <span><i class="fas fa-sliders-h"></i> Tingkat Kompresi</span>
+        <span id="qualityValue">50%</span>
+      </div>
+      <input type="range" id="qualitySlider" min="10" max="90" value="50" step="5">
+      <div class="preset-buttons">
+        <button class="preset-btn" data-value="70">Ringan (70%)</button>
+        <button class="preset-btn active" data-value="50">Sedang (50%)</button>
+        <button class="preset-btn" data-value="30">Tinggi (30%)</button>
+        <button class="preset-btn" data-value="15">Ekstrem (15%)</button>
+      </div>
+    </div>
+
+    <div class="status" id="statusEl"></div>
+
+    <div class="preview-section" id="previewSection">
+      <div class="preview-grid">
+        <div class="preview-card">
+          <div class="preview-label">
+            <i class="fas fa-file-video"></i> Original
+            <span class="size-badge" id="originalSize">-</span>
+          </div>
+          <div class="preview-video" id="originalPreview">
+            <div class="loading">
+              <i class="fas fa-video"></i>
+              <span>Belum ada video</span>
+            </div>
+          </div>
+        </div>
+        <div class="preview-card">
+          <div class="preview-label">
+            <i class="fas fa-compress-alt"></i> Compressed
+            <span class="size-badge" id="compressedSize">-</span>
+          </div>
+          <div class="preview-video" id="compressedPreview">
+            <div class="loading">
+              <i class="fas fa-spinner fa-pulse"></i>
+              <span>Menunggu kompresi</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="size-info" id="sizeInfo">
+        <i class="fas fa-chart-line"></i> Hasil kompresi akan muncul di sini
+      </div>
+    </div>
+
+    <div class="dl-section">
+      <button class="btn-compress" id="compressBtn" disabled>
+        <i class="fas fa-compress-alt"></i> Kompres Video
+      </button>
+      <button class="btn-download" id="downloadBtn" disabled>
+        <i class="fas fa-download"></i> Download Hasil
+      </button>
+    </div>
+
+    <div class="info-box">
+      <i class="fas fa-info-circle"></i>
+      <span>
+        <strong>Cara kerja:</strong> Pilih video (MP4, MOV, AVI, MKV), atur tingkat kompresi, lalu klik Kompres Video.
+        Proses dilakukan 100% di oleh sistem.
+        <br><br>
+        <strong>Peringatan:</strong> Kompresi 70%(Ringan) sudah cukup untuk video biasa. Semakin tinggi kompresi, ukuran semakin kecil dan kemungkinan hasil kompresi video akan rusak.
+      </span>
+    </div>
+  </main>
+
+  <footer>
+    <span>&copy; 2025 VidPress | Putra</span>
+    <div class="footer-links">
+      <a href="#">Tentang</a>
+      <a href="#">Cara Pakai</a>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+
+</body>
+</html>
